@@ -8,49 +8,42 @@ use App\Http\Controllers\Controller;
 
 class PlantController extends Controller
 {
-
     public function index()
     {
-        return Plant::with('category')->get();
+        return Plant::with('category','location')->get();
     }
 
     public function store(Request $request)
     {
-
         $request->validate([
             'name' => 'required',
             'description' => 'required',
             'price' => 'required',
-            'category_id' => 'required'
+            'category_id' => 'required|exists:categories,id',
+            'location_id' => 'required|exists:locations,id',
         ]);
 
         $plant = Plant::create([
             'name' => $request->name,
             'description' => $request->description,
             'price' => $request->price,
-            'category_id' => $request->category_id
+            'category_id' => $request->category_id,
+            'location_id' => $request->location_id,
         ]);
 
-        return response()->json($plant,201);
+        return response()->json($plant, 201);
     }
 
-    public function show($id)
+    public function update(Request $request, $id)
     {
-        $plant = Plant::with('category')->findOrFail($id);
-
-        return response()->json($plant);
-    }
-
-    public function update(Request $request,$id)
-    {
-
         $plant = Plant::findOrFail($id);
 
         $plant->update([
-            'name'=>$request->name,
-            'description'=>$request->description,
-            'price'=>$request->price,
-            'category_id'=>$request->category_id
+            'name' => $request->name,
+            'description' => $request->description,
+            'price' => $request->price,
+            'category_id' => $request->category_id,
+            'location_id' => $request->location_id,
         ]);
 
         return response()->json($plant);
@@ -58,14 +51,10 @@ class PlantController extends Controller
 
     public function destroy($id)
     {
-
-        $plant = Plant::findOrFail($id);
-
-        $plant->delete();
+        Plant::findOrFail($id)->delete();
 
         return response()->json([
             'message' => 'Plant deleted successfully'
         ]);
     }
-
 }

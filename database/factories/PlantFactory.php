@@ -21,7 +21,8 @@ class PlantFactory extends Factory
             'name'=>$this->faker->word(),
             'description'=>$this->faker->sentence(),
             'price'=>$this->faker->numberBetween(10,200),
-            'category_id'=>1
+            'category_id'=>1,
+            'location_id'=>1,
         ];
     }
 }
