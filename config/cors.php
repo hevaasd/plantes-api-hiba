@@ -14,11 +14,11 @@ return [
     */
 
     // paths li ghadi tkhalli CORS ykhdem 3lihom (مثلا API routes)
-    'paths' => ['api/*'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie'],
     // tout les HTTP methods 
     'allowed_methods' => ['*'],
     // domain dyal React frontend
-    'allowed_origins' => ['http://localhost:5173'],
+    'allowed_origins' => ['http://localhost:5173'], // port dyal React
     // tout headers
     'allowed_headers' => ['*'],
 
