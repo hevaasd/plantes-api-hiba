@@ -8,20 +8,16 @@ use App\Http\Controllers\Controller;
 
 class PlantController extends Controller
 {
-    // GET ALL PLANTS
     public function index()
     {
         return Plant::with('category', 'location')->get();
     }
 
-    // GET SINGLE PLANT
     public function show($id)
     {
-        return Plant::with('category', 'location')
-            ->findOrFail($id);
+        return Plant::with('category', 'location')->findOrFail($id);
     }
 
-    // CREATE PLANT (ADMIN)
     public function store(Request $request)
     {
         $request->validate([
@@ -46,7 +42,6 @@ class PlantController extends Controller
         ], 201);
     }
 
-    // UPDATE PLANT (ADMIN)
     public function update(Request $request, $id)
     {
         $plant = Plant::findOrFail($id);
@@ -73,7 +68,6 @@ class PlantController extends Controller
         ]);
     }
 
-    // DELETE PLANT (ADMIN)
     public function destroy($id)
     {
         $plant = Plant::findOrFail($id);

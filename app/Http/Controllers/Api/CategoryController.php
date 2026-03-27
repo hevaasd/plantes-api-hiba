@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 
 class CategoryController extends Controller
 {
-
     public function index()
     {
         return Category::all();
@@ -16,34 +15,29 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-
-        $request->validate([
-            'name' => 'required'
-        ]);
+        $request->validate(['name' => 'required']);
 
         $category = Category::create([
-            'name'=>$request->name,
-            'description'=>$request->description
+            'name' => $request->name,
+            'description' => $request->description
         ]);
 
-        return response()->json($category,201);
+        return response()->json($category, 201);
     }
 
     public function show($id)
     {
         $category = Category::findOrFail($id);
-
         return response()->json($category);
     }
 
-    public function update(Request $request,$id)
+    public function update(Request $request, $id)
     {
-
         $category = Category::findOrFail($id);
 
         $category->update([
-            'name'=>$request->name,
-            'description'=>$request->description
+            'name' => $request->name,
+            'description' => $request->description
         ]);
 
         return response()->json($category);
@@ -51,14 +45,9 @@ class CategoryController extends Controller
 
     public function destroy($id)
     {
-
         $category = Category::findOrFail($id);
-
         $category->delete();
 
-        return response()->json([
-            'message'=>'Category deleted successfully'
-        ]);
+        return response()->json(['message' => 'Category deleted successfully']);
     }
-
 }

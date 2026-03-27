@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class LocationController extends Controller
 {
-     public function index()
+    public function index()
     {
         return Location::all();
     }
@@ -34,9 +34,6 @@ class LocationController extends Controller
     public function destroy($id)
     {
         Location::destroy($id);
-
-        return response()->json([
-            'message'=>'location deleted'
-        ]);
+        return response()->json(['message' => 'location deleted']);
     }
 }
